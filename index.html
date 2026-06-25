@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resistor Color Code Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+<h1>⚡ Resistor Color Code Calculator</h1>
+<p class="subtitle">
+    Instantly calculate resistance values from 4-band/5-band resistor colors.
+</p>
+
+<label>Mode</label>
+<select id="mode" onchange="changeMode()">
+    <option value="4">4-Band</option>
+    <option value="5">5-Band</option>
+</select>
+
+<button id="darkBtn" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+</button>
+
+<div class="resistor">
+    <div id="color1" class="band"></div>
+    <div id="color2" class="band"></div>
+
+    <div id="color3digit" class="band" style="display:none;"></div>
+
+    <div id="color3" class="band"></div>
+    <div id="color4" class="band"></div>
+</div>
+
+<label>Band 1</label>
+<select id="band1" onchange="updateBands()">
+    <option value="0">Black</option>
+    <option value="1">Brown</option>
+    <option value="2">Red</option>
+    <option value="3">Orange</option>
+    <option value="4">Yellow</option>
+    <option value="5">Green</option>
+    <option value="6">Blue</option>
+    <option value="7">Violet</option>
+    <option value="8">Grey</option>
+    <option value="9">White</option>
+</select>
+
+<label>Band 2</label>
+<select id="band2" onchange="updateBands()">
+    <option value="0">Black</option>
+    <option value="1">Brown</option>
+    <option value="2">Red</option>
+    <option value="3">Orange</option>
+    <option value="4">Yellow</option>
+    <option value="5">Green</option>
+    <option value="6">Blue</option>
+    <option value="7">Violet</option>
+    <option value="8">Grey</option>
+    <option value="9">White</option>
+</select>
+
+<div id="band3Container" style="display:none;">
+  
+    <label>Band 3</label>
+
+    <select id="band3" onchange="updateBands()">
+        <option value="0">Black</option>
+        <option value="1">Brown</option>
+        <option value="2">Red</option>
+        <option value="3">Orange</option>
+        <option value="4">Yellow</option>
+        <option value="5">Green</option>
+        <option value="6">Blue</option>
+        <option value="7">Violet</option>
+        <option value="8">Grey</option>
+        <option value="9">White</option>
+    </select>
+</div>
+
+<label>Multiplier</label>
+<select id="multiplier" onchange="updateBands()">
+    <option value="1">Black ×1</option>
+    <option value="10">Brown ×10</option>
+    <option value="100">Red ×100</option>
+    <option value="1000">Orange ×1k</option>
+    <option value="10000">Yellow ×10k</option>
+    <option value="100000">Green ×100k</option>
+    <option value="1000000">Blue ×1M</option>
+</select>
+
+<label>Tolerance</label>
+<select id="tolerance" onchange="updateBands()">
+    <option value="±5%">Gold</option>
+    <option value="±10%">Silver</option>
+</select>
+
+
+<div id="result"></div>
+<button onclick="copyResult()" id="copyBtn">
+    📋 Copy Result
+</button>
+<button id="resetBtn" onclick="resetCalculator()">
+    🔄 Reset
+</button>
+<p class="footer">
+    Created by Uvaish Fefrawala
+</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
